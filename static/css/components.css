@@ -156,11 +156,7 @@ header.navbar {
 .navbar__logo {
   width: 34px;
   height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--color-primary);
-  color: #fff;
+  display: block;
 }
 
 /* ---------- Menu (tengah + kanan) ---------- */
@@ -1168,11 +1164,7 @@ body:has(.modal[open]) {
 .site-footer__logo {
   width: 32px;
   height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--color-primary);
-  color: #fff;
+  display: block;
 }
 
 .site-footer__team {

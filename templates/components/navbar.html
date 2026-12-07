@@ -1,3 +1,4 @@
+{% load static %}
 {% comment %}
   Navbar Nanem
   - Tamu        : Rekomendasi                                    | Masuk, Daftar Gratis
@@ -14,7 +15,7 @@
 
         {# BRAND #}
         <a href="/" class="navbar__brand">
-            <span class="navbar__logo">{% include "components/icon.html" with name="leaf" %}</span>
+            <img class="navbar__logo" src="{% static 'images/brand/logo.svg' %}" width="34" height="34" alt="">
             Nanem
         </a>
 
