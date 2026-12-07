@@ -4,7 +4,7 @@
 {% block title %}Nanem{% endblock %}
  
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b2">
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b4">
 {% endblock %}
 
 {% block content %}
@@ -50,10 +50,10 @@
         <div class="home-wrap home-hero__layout">
             <div class="home-hero__copy">
                 <p class="home-announcement"><span>Baru</span> NANEM sekarang juga ada di Android</p>
-                <h1 id="home-title">Bingung mau<br>nanam apa?<br><span>Mulai dari tempatmu.</span></h1>
+                <h1 id="home-title"><span class="home-h1-line">Bingung mau</span><br><span class="home-h1-line">nanam apa?</span><br><span class="home-h1-line">Mulai dari tempatmu.</span></h1>
                 <p class="home-hero__description">Temukan rekomendasi tanaman sesuai kondisi lingkungan, kenali tiap tanaman di katalog, lalu rawat dengan panduan budidaya.</p>
                 <div class="home-actions">
-                    <a href="{% url 'recommendations:index' %}" class="btn btn--primary home-button">
+                    <a href="{% url 'recommendations:index' %}" class="btn btn--primary home-button" data-home-chevron>
                         Temukan tanamanmu
                         {% include "components/icon.html" with name="chevron-right" size=18 %}
                     </a>
@@ -87,10 +87,6 @@
                         <li>Kelembapan 80%</li>
                     </ul>
                 </div>
-                <svg class="home-stem" viewBox="0 0 97 168" fill="none" aria-hidden="true">
-                    <path d="M24 165C14 129 32 115 50 93c16-20 13-52 20-90" />
-                    <path d="M48 99C24 100 10 86 9 69c19 3 34 12 39 30Zm9-20c2-14 10-25 23-30 0 15-8 28-23 30Z" />
-                </svg>
                 <div class="home-examples">
                     <p class="home-examples__label"><span class="sr-only">Contoh rekomendasi: </span>3 tanaman paling cocok</p>
                     <ul>
@@ -102,7 +98,7 @@
                                     <strong>{{ plant.name }}</strong>
                                     <span>{{ plant.matches }}/6 kriteria sesuai</span>
                                 </div>
-                                <span class="home-example__score">{{ plant.score }}%</span>
+                                <span class="home-example__score" role="img" aria-label="{{ plant.score }}% cocok">{{ plant.score }}%</span>
                                 <progress value="{{ plant.score }}" max="100" aria-label="Kecocokan {{ plant.name }}"></progress>
                             </li>
                         {% endfor %}
@@ -113,13 +109,13 @@
     </section>
 
     <section class="home-section home-wrap" aria-labelledby="home-steps">
-        <header class="home-section__heading">
+        <header class="home-section__heading" data-home-reveal>
             <p class="home-eyebrow">Cara kerja</p>
             <h2 id="home-steps">Tiga langkah, mulai hari ini.</h2>
             <p>Tidak perlu langsung ahli. Mulai dari kondisi tempatmu, sisanya NANEM bantu.</p>
         </header>
         <ol class="home-steps">
-            <li>
+            <li data-home-reveal>
                 <span class="home-step__number" aria-hidden="true">1</span>
                 <div>
                     <h3>Ceritakan tempatmu</h3>
@@ -127,7 +123,7 @@
                     <span class="home-step__chip">Lokasi · Media tanam</span>
                 </div>
             </li>
-            <li>
+            <li data-home-reveal>
                 <span class="home-step__number" aria-hidden="true">2</span>
                 <div>
                     <h3>Dapat tanaman yang cocok</h3>
@@ -135,7 +131,7 @@
                     <span class="home-step__chip">92% cocok · 5/6 kriteria</span>
                 </div>
             </li>
-            <li>
+            <li data-home-reveal>
                 <span class="home-step__number" aria-hidden="true">3</span>
                 <div>
                     <h3>Kenali &amp; rawat</h3>
@@ -148,13 +144,13 @@
 
     <section class="home-section home-feature-section" aria-labelledby="home-features">
         <div class="home-wrap">
-            <header class="home-section__heading">
+            <header class="home-section__heading" data-home-reveal>
                 <p class="home-eyebrow">Fitur</p>
                 <h2 id="home-features">Kenali. Rawat. Ceritakan.</h2>
                 <p>Semua yang kamu butuhkan untuk mulai menanam, dalam satu tempat.</p>
             </header>
             <div class="home-features">
-                <article class="home-feature">
+                <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media">
                         {% include "components/asset_slot.html" with label="Screenshot hasil rekomendasi" only %}
                     </div>
@@ -162,7 +158,7 @@
                     <p>Temukan tanaman yang cocok dengan kondisi tempatmu dan lihat persentase kecocokannya.</p>
                     <a class="home-link" href="{% url 'recommendations:index' %}">Coba rekomendasi {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
                 </article>
-                <article class="home-feature">
+                <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media home-feature__phones">
                         {% include "components/landing_phone.html" with lazy=True %}
                         {% include "components/landing_phone.html" with detail=True %}
@@ -171,7 +167,7 @@
                     <p>Cari dari {{ plant_count }} tanaman terkurasi menurut kategori, media tanam, cahaya, atau ruang.</p>
                     <a class="home-link" href="{% url 'plants:index' %}">Jelajahi katalog {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
                 </article>
-                <article class="home-feature">
+                <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media">
                         {% include "components/asset_slot.html" with label="Screenshot panduan budidaya" only %}
                     </div>
@@ -179,7 +175,7 @@
                     <p>Pelajari langkah menanam dan merawat tanaman pilihanmu.</p>
                     <a class="home-link" href="{% url 'plants:index' %}">Lihat contoh panduan {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
                 </article>
-                <article class="home-feature">
+                <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media">
                         {% include "components/asset_slot.html" with label="Screenshot koleksi" only %}
                     </div>
@@ -192,7 +188,7 @@
     </section>
 
     <section class="home-section home-wrap home-platform" aria-labelledby="home-platform">
-        <div class="home-platform__copy">
+        <div class="home-platform__copy" data-home-reveal>
             <p class="home-eyebrow">Web &amp; Android</p>
             <h2 id="home-platform">Satu akun, di laptop dan di HP.</h2>
             <p>Rekomendasi, riwayat, dan koleksimu tersimpan di server yang sama. Mulai di web, lanjutkan dari aplikasi Android.</p>
@@ -202,7 +198,7 @@
                 <li><span>{% include "components/icon.html" with name="check" size=14 %}</span>Panduan budidaya di detail tanaman jika tersedia</li>
             </ul>
         </div>
-        <div class="home-platform__devices">
+        <div class="home-platform__devices" data-home-reveal>
             <div class="home-laptop">
                 {% include "components/asset_slot.html" with label="Screenshot web NANEM" only %}
             </div>
@@ -219,7 +215,7 @@
     </section>
 
     <section class="home-wrap home-cta-section" aria-labelledby="home-cta">
-        <div class="home-cta">
+        <div class="home-cta" data-home-reveal>
             {% include "components/landing_contours.html" %}
             <div class="home-cta__copy">
                 <h2 id="home-cta">Siap mulai dari tanaman pertama?</h2>
@@ -227,12 +223,18 @@
             </div>
             <div class="home-actions home-cta__actions">
                 <a class="home-cta__login" href="{% url 'accounts:login' %}">Sudah punya akun? Masuk</a>
-                <a class="btn home-button home-button--white" href="{% url 'accounts:register' %}">
+                <a class="btn home-button home-button--white" href="{% url 'accounts:register' %}" data-home-chevron>
                     Daftar Gratis {% include "components/icon.html" with name="chevron-right" size=18 %}
                 </a>
             </div>
         </div>
     </section>
 </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if not user.is_authenticated %}
+<script src="{% static 'js/pages/home.js' %}?v=2" defer></script>
 {% endif %}
 {% endblock %}
