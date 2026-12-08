@@ -4,7 +4,7 @@
 {% block title %}Nanem{% endblock %}
  
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b4">
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b5">
 {% endblock %}
 
 {% block content %}
@@ -152,7 +152,10 @@
             <div class="home-features">
                 <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media">
-                        {% include "components/asset_slot.html" with label="Screenshot hasil rekomendasi" only %}
+                        <img class="home-ui-preview"
+                             src="{% static 'images/home/preview-rekomendasi.webp' %}"
+                             alt="Contoh hasil rekomendasi dan analisis lahan"
+                             width="1120" height="690" loading="lazy" decoding="async">
                     </div>
                     <h3>Rekomendasi tanaman</h3>
                     <p>Temukan tanaman yang cocok dengan kondisi tempatmu dan lihat persentase kecocokannya.</p>
@@ -169,7 +172,10 @@
                 </article>
                 <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media">
-                        {% include "components/asset_slot.html" with label="Screenshot panduan budidaya" only %}
+                        <img class="home-ui-preview"
+                             src="{% static 'images/home/preview-panduan.webp' %}"
+                             alt="Panduan Budidaya Tomat dengan kebutuhan tanaman dan cara menanam"
+                             width="1120" height="690" loading="lazy" decoding="async">
                     </div>
                     <h3>Panduan budidaya</h3>
                     <p>Pelajari langkah menanam dan merawat tanaman pilihanmu.</p>
@@ -177,7 +183,10 @@
                 </article>
                 <article class="home-feature" data-home-reveal>
                     <div class="home-feature__media">
-                        {% include "components/asset_slot.html" with label="Screenshot koleksi" only %}
+                        <img class="home-ui-preview"
+                             src="{% static 'images/home/preview-koleksi.webp' %}"
+                             alt="Koleksi Tanaman berisi foto dan cerita berkebun"
+                             width="1120" height="690" loading="lazy" decoding="async">
                     </div>
                     <h3>Koleksi &amp; cerita</h3>
                     <p>Catat tanaman yang kamu rawat dan bagikan cerita menanammu.</p>
@@ -200,7 +209,10 @@
         </div>
         <div class="home-platform__devices" data-home-reveal>
             <div class="home-laptop">
-                {% include "components/asset_slot.html" with label="Screenshot web NANEM" only %}
+                <img class="home-ui-preview"
+                     src="{% static 'images/home/preview-web.webp' %}"
+                     alt="Katalog NANEM versi web dengan pencarian dan filter tanaman"
+                     width="1280" height="825" loading="lazy" decoding="async">
             </div>
             {% include "components/landing_phone.html" with detail=True %}
         </div>

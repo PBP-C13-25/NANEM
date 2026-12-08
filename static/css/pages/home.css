@@ -445,30 +445,17 @@
   border-radius: var(--radius-lg);
 }
 
-.home-asset-slot {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 7px;
+.home-ui-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   min-height: 0;
-  padding: 12px;
-  border: 1.5px dashed var(--color-sage);
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--home-tint);
-  color: var(--color-primary);
-  text-align: center;
-}
-
-.home-asset-slot__label {
-  font-size: 11px;
-  font-weight: 760;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-}
-
-.home-landing .home-asset-slot p {
-  margin: 0;
-  font-size: 13px;
+  background: var(--color-surface);
 }
 
 .home-link {
@@ -960,10 +947,6 @@
 
   .home-laptop {
     padding: 5px;
-  }
-
-  .home-laptop .home-asset-slot p {
-    font-size: 11px;
   }
 }
 
