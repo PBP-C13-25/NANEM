@@ -174,7 +174,11 @@
   position: absolute;
   z-index: -1;
   inset: 20% 9% 9% 0;
-  background: radial-gradient(ellipse, var(--color-primary-soft), transparent 69%);
+  background: radial-gradient(
+    ellipse,
+    var(--color-primary-soft),
+    transparent 69%
+  );
   filter: blur(27px);
   opacity: 0.55;
   pointer-events: none;
@@ -194,7 +198,8 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: 0 12px 28px
+    color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .home-conditions {
@@ -728,6 +733,24 @@
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
+/* Kredit foto pihak ketiga di pratinjau: baris sendiri di bawah laptop */
+.home-platform__devices {
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+.home-landing .home-credit {
+  flex-basis: 100%;
+  margin-top: 22px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.home-credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
 .home-cta-section {
   padding-bottom: var(--home-section-gap);
 }
@@ -960,37 +983,75 @@
 }
 
 .home-landing.js-motion .home-hero > .home-contours {
-  -webkit-mask-image: radial-gradient(ellipse 67% 66% at 56% 54%, #000 32%, transparent 90%);
-  mask-image: radial-gradient(ellipse 67% 66% at 56% 54%, #000 32%, transparent 90%);
-  animation: home-contours-turn 140s linear var(--home-contour-idle-delay) infinite,
-    home-contours-breathe 8s ease-in-out var(--home-contour-idle-delay) infinite alternate;
+  -webkit-mask-image: radial-gradient(
+    ellipse 67% 66% at 56% 54%,
+    #000 32%,
+    transparent 90%
+  );
+  mask-image: radial-gradient(
+    ellipse 67% 66% at 56% 54%,
+    #000 32%,
+    transparent 90%
+  );
+  animation:
+    home-contours-turn 140s linear var(--home-contour-idle-delay) infinite,
+    home-contours-breathe 8s ease-in-out var(--home-contour-idle-delay) infinite
+      alternate;
   transform-origin: 50% 50%;
   will-change: transform, opacity;
 }
 
 .home-landing.js-motion .home-hero > .home-contours path {
   stroke-dasharray: 1;
-  animation: home-contour-draw var(--home-contour-entry) var(--home-ease-out) var(--contour-delay, 0ms) backwards;
+  animation: home-contour-draw var(--home-contour-entry) var(--home-ease-out)
+    var(--contour-delay, 0ms) backwards;
 }
 
-.home-landing.js-motion .home-contours path:nth-last-child(2) { --contour-delay: 90ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(3) { --contour-delay: 180ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(4) { --contour-delay: 270ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(5) { --contour-delay: 360ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(6) { --contour-delay: 450ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(7) { --contour-delay: 540ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(8) { --contour-delay: 630ms; }
-.home-landing.js-motion .home-contours path:nth-last-child(9) { --contour-delay: 720ms; }
+.home-landing.js-motion .home-contours path:nth-last-child(2) {
+  --contour-delay: 90ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(3) {
+  --contour-delay: 180ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(4) {
+  --contour-delay: 270ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(5) {
+  --contour-delay: 360ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(6) {
+  --contour-delay: 450ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(7) {
+  --contour-delay: 540ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(8) {
+  --contour-delay: 630ms;
+}
+.home-landing.js-motion .home-contours path:nth-last-child(9) {
+  --contour-delay: 720ms;
+}
 
 .home-landing.js-motion .home-cta.is-revealed > .home-contours {
   --contour-opacity: 0.1;
-  animation: home-contours-breathe 8s ease-in-out var(--home-entry-duration) infinite alternate;
+  animation: home-contours-breathe 8s ease-in-out var(--home-entry-duration)
+    infinite alternate;
 }
 
-.home-landing.js-motion .home-hero :is(.home-announcement, .home-h1-line,
-    .home-hero__description, .home-actions, .home-stats, .home-conditions,
-    .home-conditions__chips li, .home-examples__label) {
-  animation: home-fade-up var(--home-entry-duration) var(--home-ease-out) var(--entry-delay, 0ms) backwards;
+.home-landing.js-motion
+  .home-hero
+  :is(
+    .home-announcement,
+    .home-h1-line,
+    .home-hero__description,
+    .home-actions,
+    .home-stats,
+    .home-conditions,
+    .home-conditions__chips li,
+    .home-examples__label
+  ) {
+  animation: home-fade-up var(--home-entry-duration) var(--home-ease-out)
+    var(--entry-delay, 0ms) backwards;
   --entry-distance: 10px;
 }
 
@@ -999,47 +1060,84 @@
   --entry-delay: 100ms;
 }
 
-.home-landing.js-motion .home-h1-line:nth-of-type(2) { --entry-delay: 190ms; }
-.home-landing.js-motion .home-h1-line:nth-of-type(3) { --entry-delay: 280ms; }
+.home-landing.js-motion .home-h1-line:nth-of-type(2) {
+  --entry-delay: 190ms;
+}
+.home-landing.js-motion .home-h1-line:nth-of-type(3) {
+  --entry-delay: 280ms;
+}
 
-.home-landing.js-motion .home-hero__description { --entry-delay: 380ms; }
-.home-landing.js-motion .home-hero .home-actions { --entry-delay: 480ms; }
-.home-landing.js-motion .home-stats { --entry-delay: 590ms; }
-.home-landing.js-motion .home-conditions { --entry-delay: 490ms; }
+.home-landing.js-motion .home-hero__description {
+  --entry-delay: 380ms;
+}
+.home-landing.js-motion .home-hero .home-actions {
+  --entry-delay: 480ms;
+}
+.home-landing.js-motion .home-stats {
+  --entry-delay: 590ms;
+}
+.home-landing.js-motion .home-conditions {
+  --entry-delay: 490ms;
+}
 
-.home-landing.js-motion .home-conditions__chips li { --entry-delay: 630ms; }
-.home-landing.js-motion .home-conditions__chips li:nth-child(2) { --entry-delay: 690ms; }
-.home-landing.js-motion .home-conditions__chips li:nth-child(3) { --entry-delay: 750ms; }
-.home-landing.js-motion .home-conditions__chips li:nth-child(4) { --entry-delay: 810ms; }
-.home-landing.js-motion .home-conditions__chips li:nth-child(5) { --entry-delay: 870ms; }
-.home-landing.js-motion .home-conditions__chips li:nth-child(6) { --entry-delay: 930ms; }
+.home-landing.js-motion .home-conditions__chips li {
+  --entry-delay: 630ms;
+}
+.home-landing.js-motion .home-conditions__chips li:nth-child(2) {
+  --entry-delay: 690ms;
+}
+.home-landing.js-motion .home-conditions__chips li:nth-child(3) {
+  --entry-delay: 750ms;
+}
+.home-landing.js-motion .home-conditions__chips li:nth-child(4) {
+  --entry-delay: 810ms;
+}
+.home-landing.js-motion .home-conditions__chips li:nth-child(5) {
+  --entry-delay: 870ms;
+}
+.home-landing.js-motion .home-conditions__chips li:nth-child(6) {
+  --entry-delay: 930ms;
+}
 
 .home-landing.js-motion .home-hero__phone {
   --phone-entry-duration: 1000ms;
   --phone-entry-delay: 370ms;
-  animation: home-phone-in var(--phone-entry-duration) var(--home-ease-out) var(--phone-entry-delay) backwards,
-    home-phone-float 6s ease-in-out calc(var(--phone-entry-delay) + var(--phone-entry-duration)) infinite alternate;
+  animation:
+    home-phone-in var(--phone-entry-duration) var(--home-ease-out)
+      var(--phone-entry-delay) backwards,
+    home-phone-float 6s ease-in-out
+      calc(var(--phone-entry-delay) + var(--phone-entry-duration)) infinite
+      alternate;
   will-change: transform, opacity;
 }
 
-.home-landing.js-motion .home-examples__label { --entry-delay: 870ms; }
+.home-landing.js-motion .home-examples__label {
+  --entry-delay: 870ms;
+}
 
 .home-landing.js-motion .home-example {
   --example-delay: 990ms;
-  animation: home-example-in var(--home-entry-duration) var(--home-ease-out) var(--example-delay) backwards;
+  animation: home-example-in var(--home-entry-duration) var(--home-ease-out)
+    var(--example-delay) backwards;
 }
 
-.home-landing.js-motion .home-example:nth-child(2) { --example-delay: 1110ms; }
-.home-landing.js-motion .home-example:nth-child(3) { --example-delay: 1230ms; }
+.home-landing.js-motion .home-example:nth-child(2) {
+  --example-delay: 1110ms;
+}
+.home-landing.js-motion .home-example:nth-child(3) {
+  --example-delay: 1230ms;
+}
 
 .home-landing.js-motion .home-example progress::-webkit-progress-value {
   transform-origin: left;
-  animation: home-progress-in 1050ms var(--home-ease-out) calc(var(--example-delay) + 100ms) backwards;
+  animation: home-progress-in 1050ms var(--home-ease-out)
+    calc(var(--example-delay) + 100ms) backwards;
 }
 
 .home-landing.js-motion .home-example progress::-moz-progress-bar {
   transform-origin: left;
-  animation: home-progress-in 1050ms var(--home-ease-out) calc(var(--example-delay) + 100ms) backwards;
+  animation: home-progress-in 1050ms var(--home-ease-out)
+    calc(var(--example-delay) + 100ms) backwards;
 }
 
 .home-landing.js-motion .home-hero.is-paused *,
@@ -1055,30 +1153,41 @@
   animation-play-state: paused;
 }
 
-.home-landing.js-motion [data-home-reveal]:not(.is-revealed):not(:focus-within) {
+.home-landing.js-motion
+  [data-home-reveal]:not(.is-revealed):not(:focus-within) {
   opacity: 0;
   transform: translateY(20px);
 }
 
 .home-landing.js-motion [data-home-reveal].is-revealed {
-  animation: home-fade-up var(--home-entry-duration) var(--home-ease-out) var(--reveal-delay, 0ms) backwards;
+  animation: home-fade-up var(--home-entry-duration) var(--home-ease-out)
+    var(--reveal-delay, 0ms) backwards;
 }
 
-.home-landing.js-motion :is(.home-steps, .home-features) > :nth-child(2) { --reveal-delay: 100ms; }
-.home-landing.js-motion :is(.home-steps, .home-features) > :nth-child(3) { --reveal-delay: 200ms; }
-.home-landing.js-motion .home-features > :nth-child(4) { --reveal-delay: 300ms; }
+.home-landing.js-motion :is(.home-steps, .home-features) > :nth-child(2) {
+  --reveal-delay: 100ms;
+}
+.home-landing.js-motion :is(.home-steps, .home-features) > :nth-child(3) {
+  --reveal-delay: 200ms;
+}
+.home-landing.js-motion .home-features > :nth-child(4) {
+  --reveal-delay: 300ms;
+}
 
 .home-landing.js-motion .is-revealed > .home-step__number {
-  animation: home-pop 600ms var(--home-ease-out) calc(var(--reveal-delay, 0ms) + 580ms) backwards;
+  animation: home-pop 600ms var(--home-ease-out)
+    calc(var(--reveal-delay, 0ms) + 580ms) backwards;
   --start-scale: 0.8;
 }
 
 .home-landing.js-motion .home-platform__devices.is-revealed > .home-laptop {
-  animation: home-fade-up var(--home-entry-duration) var(--home-ease-out) backwards;
+  animation: home-fade-up var(--home-entry-duration) var(--home-ease-out)
+    backwards;
 }
 
 .home-landing.js-motion .home-platform__devices.is-revealed > .home-phone {
-  animation: home-device-in var(--home-entry-duration) var(--home-ease-out) 150ms backwards;
+  animation: home-device-in var(--home-entry-duration) var(--home-ease-out)
+    150ms backwards;
 }
 
 .home-landing.js-motion .home-hero .home-actions:focus-within,
@@ -1087,13 +1196,15 @@
 }
 
 @media (hover: hover) {
-  .home-landing.js-motion :is(.home-example, .home-feature, [data-home-chevron] .icon) {
+  .home-landing.js-motion
+    :is(.home-example, .home-feature, [data-home-chevron] .icon) {
     transition: transform 200ms var(--home-ease-out);
   }
 
   .home-landing.js-motion .home-example:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px color-mix(in srgb, var(--color-primary) 19%, transparent);
+    box-shadow: 0 14px 28px
+      color-mix(in srgb, var(--color-primary) 19%, transparent);
   }
 
   .home-landing.js-motion .home-feature.is-revealed:hover {
@@ -1108,7 +1219,8 @@
 
 @media (max-width: 760px) {
   .home-landing.js-motion .home-hero > .home-contours {
-    animation: home-contours-breathe 8s ease-in-out var(--home-contour-idle-delay) infinite alternate;
+    animation: home-contours-breathe 8s ease-in-out
+      var(--home-contour-idle-delay) infinite alternate;
     will-change: opacity;
   }
 
@@ -1118,49 +1230,88 @@
 }
 
 @keyframes home-contour-draw {
-  from { stroke-dashoffset: 1; opacity: 0; }
-  28% { opacity: 1; }
-  to { stroke-dashoffset: 0; opacity: 1; }
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes home-contours-turn {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes home-contours-breathe {
-  from { opacity: var(--contour-opacity, 1); }
-  to { opacity: calc(var(--contour-opacity, 1) * 0.75); }
+  from {
+    opacity: var(--contour-opacity, 1);
+  }
+  to {
+    opacity: calc(var(--contour-opacity, 1) * 0.75);
+  }
 }
 
 @keyframes home-fade-up {
-  from { opacity: 0; transform: translateY(var(--entry-distance, 20px)); }
+  from {
+    opacity: 0;
+    transform: translateY(var(--entry-distance, 20px));
+  }
 }
 
 @keyframes home-phone-in {
-  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
 }
 
 @keyframes home-phone-float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes home-pop {
-  from { opacity: 0; transform: scale(var(--start-scale)); }
+  from {
+    opacity: 0;
+    transform: scale(var(--start-scale));
+  }
 }
 
 @keyframes home-example-in {
-  from { opacity: 0; transform: translateX(-12px); }
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
 }
 
 @keyframes home-device-in {
-  from { opacity: 0; transform: translateX(24px); }
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
 }
 
 @keyframes home-progress-in {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

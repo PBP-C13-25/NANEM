@@ -4,7 +4,7 @@
 {% block title %}Nanem{% endblock %}
  
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b5">
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b6">
 {% endblock %}
 
 {% block content %}
@@ -49,7 +49,9 @@
         {% include "components/landing_contours.html" %}
         <div class="home-wrap home-hero__layout">
             <div class="home-hero__copy">
-                <p class="home-announcement"><span>Baru</span> NANEM sekarang juga ada di Android</p>
+                {% if apk_url %}
+                    <p class="home-announcement"><span>Baru</span> NANEM sekarang juga ada di Android</p>
+                {% endif %}
                 <h1 id="home-title"><span class="home-h1-line">Bingung mau</span><br><span class="home-h1-line">nanam apa?</span><br><span class="home-h1-line">Mulai dari tempatmu.</span></h1>
                 <p class="home-hero__description">Temukan rekomendasi tanaman sesuai kondisi lingkungan, kenali tiap tanaman di katalog, lalu rawat dengan panduan budidaya.</p>
                 <div class="home-actions">
@@ -81,14 +83,14 @@
                     <ul class="home-conditions__chips">
                         <li>Depok, Jawa Barat</li>
                         <li>Media: Tanah</li>
-                        <li>Cahaya: Teduh sebagian</li>
+                        <li>Curah hujan ±5 mm/hari</li>
                         <li>Luas: ±2 m²</li>
                         <li>Suhu 24–32 °C</li>
                         <li>Kelembapan 80%</li>
                     </ul>
                 </div>
                 <div class="home-examples">
-                    <p class="home-examples__label"><span class="sr-only">Contoh rekomendasi: </span>3 tanaman paling cocok</p>
+                    <p class="home-examples__label">Contoh: 3 tanaman paling cocok</p>
                     <ul>
                         {% for plant in plant_examples %}
                             <li class="home-example">
@@ -96,7 +98,7 @@
                                 <div class="home-example__name">
                                     <span>{{ plant.category }}</span>
                                     <strong>{{ plant.name }}</strong>
-                                    <span>{{ plant.matches }}/6 kriteria sesuai</span>
+                                    <span>{{ plant.matches }}/{{ criteria_total }} kriteria sesuai</span>
                                 </div>
                                 <span class="home-example__score" role="img" aria-label="{{ plant.score }}% cocok">{{ plant.score }}%</span>
                                 <progress value="{{ plant.score }}" max="100" aria-label="Kecocokan {{ plant.name }}"></progress>
@@ -128,7 +130,7 @@
                 <div>
                     <h3>Dapat tanaman yang cocok</h3>
                     <p>NANEM mencocokkan suhu, kelembapan, dan curah hujan di sekitarmu dengan kebutuhan tiap tanaman.</p>
-                    <span class="home-step__chip">92% cocok · 5/6 kriteria</span>
+                    <span class="home-step__chip">92% cocok · 3/{{ criteria_total }} kriteria</span>
                 </div>
             </li>
             <li data-home-reveal>
@@ -215,6 +217,11 @@
                      width="1280" height="825" loading="lazy" decoding="async">
             </div>
             {% include "components/landing_phone.html" with detail=True %}
+            <p class="home-credit">
+                Foto tomat ceri di pratinjau:
+                <a href="https://commons.wikimedia.org/wiki/File:TomatecerejaDSC7969.jpg" target="_blank" rel="noopener">CostaPPPR</a>,
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+            </p>
         </div>
         <div class="home-actions home-platform__actions">
             {% if apk_url %}

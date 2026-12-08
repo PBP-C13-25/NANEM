@@ -2,6 +2,7 @@ from django.conf import settings
 from django.views.generic import TemplateView
 
 from apps.plants.models import Plant
+from apps.recommendations.konstan import CLIMATE_CRITERIA  
 
 
 class HomeView(TemplateView):
@@ -21,20 +22,21 @@ class HomeView(TemplateView):
             apk_url=settings.APK_URL,
             bayam_photo=images.get("Bayam"),
             plant_count=Plant.objects.count(),
+            criteria_total=len(CLIMATE_CRITERIA),
             plant_examples=[
-                {"name": "Tomat", "category": "Sayur", "score": 92, "matches": 5},
+                {"name": "Tomat", "category": "Sayur", "score": 92, "matches": 3},
                 {
                     "name": "Kemangi",
                     "category": "Herbal",
                     "score": 88,
-                    "matches": 5,
+                    "matches": 3,
                     "image_url": images.get("Kemangi"),
                 },
                 {
                     "name": "Bayam",
                     "category": "Sayur",
                     "score": 81,
-                    "matches": 4,
+                    "matches": 2,
                     "image_url": images.get("Bayam"),
                 },
             ],
