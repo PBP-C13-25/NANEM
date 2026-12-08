@@ -4,7 +4,7 @@
 {% block title %}Nanem{% endblock %}
  
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b1">
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=landing-b6">
 {% endblock %}
 
 {% block content %}
@@ -35,7 +35,7 @@
                     {% include "components/icon.html" with name="layout-grid" size=20 %}
                 </div>
                 <div class="quick-nav__text">
-                    <h3>Koleksi Saya</h3>
+                    <h3>Koleksi Tanaman</h3>
                     <p>Kelola dan bagikan cerita tentang tanamanmu</p>
                 </div>
             </a>
@@ -46,121 +46,214 @@
 {% else %}
 <div class="home-landing">
     <section class="home-hero" aria-labelledby="home-title">
-        <div class="home-wrap">
+        {% include "components/landing_contours.html" %}
+        <div class="home-wrap home-hero__layout">
             <div class="home-hero__copy">
-                <p class="home-eyebrow">NANEM · teman mulai menanam</p>
-                <h1 id="home-title">Bingung mau nanam apa?<br><span>Mulai dari tempatmu.</span></h1>
-                <p class="home-hero__description">Temukan rekomendasi tanaman sesuai kondisi lingkungan, pelajari perawatannya, dan simpan cerita tumbuhnya.</p>
+                {% if apk_url %}
+                    <p class="home-announcement"><span>Baru</span> NANEM sekarang juga ada di Android</p>
+                {% endif %}
+                <h1 id="home-title"><span class="home-h1-line">Bingung mau</span><br><span class="home-h1-line">nanam apa?</span><br><span class="home-h1-line">Mulai dari tempatmu.</span></h1>
+                <p class="home-hero__description">Temukan rekomendasi tanaman sesuai kondisi lingkungan, kenali tiap tanaman di katalog, lalu rawat dengan panduan budidaya.</p>
                 <div class="home-actions">
-                    <a href="{% url 'recommendations:index' %}" class="btn btn--primary home-button">
+                    <a href="{% url 'recommendations:index' %}" class="btn btn--primary home-button" data-home-chevron>
                         Temukan tanamanmu
                         {% include "components/icon.html" with name="chevron-right" size=18 %}
                     </a>
-                    <a href="#kenali-nanem" class="btn btn--outline home-button">Kenali NANEM</a>
+                    {% if apk_url %}
+                        <a href="{{ apk_url }}" class="btn btn--outline home-button">
+                            Unduh APK {% include "components/icon.html" with name="download" size=18 %}
+                        </a>
+                    {% endif %}
                 </div>
+                <dl class="home-stats">
+                    <div><dt>{{ plant_count }}</dt><dd>Tanaman terkurasi</dd></div>
+                    <div><dt>4</dt><dd>Kategori: sayur, buah, herbal, hias</dd></div>
+                    <div><dt>Web + Android</dt><dd>Satu akun, data sama</dd></div>
+                </dl>
             </div>
-
-            <div class="home-preview" aria-label="Katalog dan panduan NANEM">
-                <div class="home-preview__bar">
-                    <span class="home-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span>NANEM</span>
-                    <span class="home-preview__bar-end" aria-hidden="true"></span>
+            <div class="home-hero__visual">
+                <div class="home-hero__phone">
+                    {% include "components/landing_phone.html" %}
                 </div>
-                <div class="home-preview__body">
-                    <div class="home-preview__heading">
-                        <h2>Tanaman yang bisa kamu kenali</h2>
-                        <span class="home-preview__categories">Sayur · Herbal · Hias</span>
+                <div class="home-conditions">
+                    <div class="home-conditions__heading">
+                        <img src="{% static 'images/brand/logo.svg' %}" width="32" height="32" alt="">
+                        <strong>Kondisi tempatmu</strong>
                     </div>
-                    <div class="home-preview__grid">
-                        <a class="home-plant" href="{% url 'plants:index' %}">
-                            <div class="home-plant__photo">
-                                <img src="{% static 'images/home/tomato.jpg' %}" alt="Tomat merah tumbuh di antara dedaunan" width="1280" height="853" decoding="async" fetchpriority="high">
-                            </div>
-                            <div class="home-plant__copy">
-                                <h3>Tomat</h3>
-                                <p>Sayur · Tanah &amp; hidroponik</p>
-                            </div>
-                        </a>
-                        <a class="home-plant" href="{% url 'plants:index' %}">
-                            <div class="home-plant__photo">
-                                <img src="{% static 'images/home/succulent.jpg' %}" alt="Sukulen hijau dalam pot" width="900" height="599" decoding="async">
-                            </div>
-                            <div class="home-plant__copy">
-                                <h3>Sukulen</h3>
-                                <p>Hias · Media tanah</p>
-                            </div>
-                        </a>
-                        <a class="home-plant" href="{% url 'plants:index' %}">
-                            <div class="home-plant__photo">
-                                <img src="{% static 'images/home/garden.jpg' %}" alt="Sekop dan media tanam untuk mulai berkebun" width="1200" height="800" decoding="async">
-                            </div>
-                            <div class="home-plant__copy">
-                                <h3>Panduan budidaya</h3>
-                                <p>Langkah untuk mulai menanam</p>
-                            </div>
-                        </a>
-                    </div>
+                    <ul class="home-conditions__chips">
+                        <li>Depok, Jawa Barat</li>
+                        <li>Media: Tanah</li>
+                        <li>Curah hujan ±5 mm/hari</li>
+                        <li>Luas: ±2 m²</li>
+                        <li>Suhu 24–32 °C</li>
+                        <li>Kelembapan 80%</li>
+                    </ul>
+                </div>
+                <div class="home-examples">
+                    <p class="home-examples__label">Contoh: 3 tanaman paling cocok</p>
+                    <ul>
+                        {% for plant in plant_examples %}
+                            <li class="home-example">
+                                {% include "components/landing_photo.html" with name=plant.name image_url=plant.image_url only %}
+                                <div class="home-example__name">
+                                    <span>{{ plant.category }}</span>
+                                    <strong>{{ plant.name }}</strong>
+                                    <span>{{ plant.matches }}/{{ criteria_total }} kriteria sesuai</span>
+                                </div>
+                                <span class="home-example__score" role="img" aria-label="{{ plant.score }}% cocok">{{ plant.score }}%</span>
+                                <progress value="{{ plant.score }}" max="100" aria-label="Kecocokan {{ plant.name }}"></progress>
+                            </li>
+                        {% endfor %}
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="kenali-nanem" class="home-section home-wrap" aria-labelledby="home-features-title">
-        <div class="home-section__heading">
-            <div>
-                <p class="home-eyebrow">Satu tempat, dari awal</p>
-                <h2 id="home-features-title">Kenali. Rawat. Ceritakan.</h2>
+    <section class="home-section home-wrap" aria-labelledby="home-steps">
+        <header class="home-section__heading" data-home-reveal>
+            <p class="home-eyebrow">Cara kerja</p>
+            <h2 id="home-steps">Tiga langkah, mulai hari ini.</h2>
+            <p>Tidak perlu langsung ahli. Mulai dari kondisi tempatmu, sisanya NANEM bantu.</p>
+        </header>
+        <ol class="home-steps">
+            <li data-home-reveal>
+                <span class="home-step__number" aria-hidden="true">1</span>
+                <div>
+                    <h3>Ceritakan tempatmu</h3>
+                    <p>Isi lokasi, luas lahan, dan media tanam.</p>
+                    <span class="home-step__chip">Lokasi · Media tanam</span>
+                </div>
+            </li>
+            <li data-home-reveal>
+                <span class="home-step__number" aria-hidden="true">2</span>
+                <div>
+                    <h3>Dapat tanaman yang cocok</h3>
+                    <p>NANEM mencocokkan suhu, kelembapan, dan curah hujan di sekitarmu dengan kebutuhan tiap tanaman.</p>
+                    <span class="home-step__chip">92% cocok · 3/{{ criteria_total }} kriteria</span>
+                </div>
+            </li>
+            <li data-home-reveal>
+                <span class="home-step__number" aria-hidden="true">3</span>
+                <div>
+                    <h3>Kenali &amp; rawat</h3>
+                    <p>Buka detail di katalog, ikuti panduan budidaya, lalu simpan ke koleksi.</p>
+                    <span class="home-step__chip">Katalog → Panduan → Koleksi</span>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section class="home-section home-feature-section" aria-labelledby="home-features">
+        <div class="home-wrap">
+            <header class="home-section__heading" data-home-reveal>
+                <p class="home-eyebrow">Fitur</p>
+                <h2 id="home-features">Kenali. Rawat. Ceritakan.</h2>
+                <p>Semua yang kamu butuhkan untuk mulai menanam, dalam satu tempat.</p>
+            </header>
+            <div class="home-features">
+                <article class="home-feature" data-home-reveal>
+                    <div class="home-feature__media">
+                        <img class="home-ui-preview"
+                             src="{% static 'images/home/preview-rekomendasi.webp' %}"
+                             alt="Contoh hasil rekomendasi dan analisis lahan"
+                             width="1120" height="690" loading="lazy" decoding="async">
+                    </div>
+                    <h3>Rekomendasi tanaman</h3>
+                    <p>Temukan tanaman yang cocok dengan kondisi tempatmu dan lihat persentase kecocokannya.</p>
+                    <a class="home-link" href="{% url 'recommendations:index' %}">Coba rekomendasi {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
+                </article>
+                <article class="home-feature" data-home-reveal>
+                    <div class="home-feature__media home-feature__phones">
+                        {% include "components/landing_phone.html" with lazy=True %}
+                        {% include "components/landing_phone.html" with detail=True %}
+                    </div>
+                    <h3>Katalog tanaman</h3>
+                    <p>Cari dari {{ plant_count }} tanaman terkurasi menurut kategori, media tanam, cahaya, atau ruang.</p>
+                    <a class="home-link" href="{% url 'plants:index' %}">Jelajahi katalog {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
+                </article>
+                <article class="home-feature" data-home-reveal>
+                    <div class="home-feature__media">
+                        <img class="home-ui-preview"
+                             src="{% static 'images/home/preview-panduan.webp' %}"
+                             alt="Panduan Budidaya Tomat dengan kebutuhan tanaman dan cara menanam"
+                             width="1120" height="690" loading="lazy" decoding="async">
+                    </div>
+                    <h3>Panduan budidaya</h3>
+                    <p>Pelajari langkah menanam dan merawat tanaman pilihanmu.</p>
+                    <a class="home-link" href="{% url 'plants:index' %}">Lihat contoh panduan {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
+                </article>
+                <article class="home-feature" data-home-reveal>
+                    <div class="home-feature__media">
+                        <img class="home-ui-preview"
+                             src="{% static 'images/home/preview-koleksi.webp' %}"
+                             alt="Koleksi Tanaman berisi foto dan cerita berkebun"
+                             width="1120" height="690" loading="lazy" decoding="async">
+                    </div>
+                    <h3>Koleksi &amp; cerita</h3>
+                    <p>Catat tanaman yang kamu rawat dan bagikan cerita menanammu.</p>
+                    <a class="home-link" href="{% url 'collection:index' %}">Lihat koleksi {% include "components/icon.html" with name="chevron-right" size=16 %}</a>
+                </article>
             </div>
-            <p>Semua yang kamu butuhkan untuk mulai memahami tanamanmu.</p>
-        </div>
-        <div class="home-features">
-            <article class="home-feature">
-                <span class="home-feature__icon">{% include "components/icon.html" with name="sprout" size=22 %}</span>
-                <h3>Rekomendasi tanaman</h3>
-                <p>Gunakan kondisi lingkungan sebagai titik awal memilih tanaman yang cocok dengan tempatmu.</p>
-            </article>
-            <article class="home-feature">
-                <span class="home-feature__icon">{% include "components/icon.html" with name="book-open" size=22 %}</span>
-                <h3>Panduan budidaya</h3>
-                <p>Pelajari langkah menanam, penyiraman, pemupukan, hingga waktu panen untuk tanamanmu.</p>
-            </article>
-            <article class="home-feature">
-                <span class="home-feature__icon">{% include "components/icon.html" with name="layout-grid" size=22 %}</span>
-                <h3>Koleksi &amp; cerita</h3>
-                <p>Dokumentasikan tanamanmu dan temukan cerita menanam dari pengguna lain.</p>
-            </article>
         </div>
     </section>
 
-    <section class="home-story" aria-labelledby="home-story-title">
-        <div class="home-wrap home-story__layout">
-            <div class="home-story__photo">
-                <img src="{% static 'images/home/tomato.jpg' %}" alt="Buah tomat yang tumbuh di kebun" width="1280" height="853" loading="lazy" decoding="async">
+    <section class="home-section home-wrap home-platform" aria-labelledby="home-platform">
+        <div class="home-platform__copy" data-home-reveal>
+            <p class="home-eyebrow">Web &amp; Android</p>
+            <h2 id="home-platform">Satu akun, di laptop dan di HP.</h2>
+            <p>Rekomendasi, riwayat, dan koleksimu tersimpan di server yang sama. Mulai di web, lanjutkan dari aplikasi Android.</p>
+            <ul class="home-platform__list">
+                <li><span>{% include "components/icon.html" with name="check" size=14 %}</span>Katalog {{ plant_count }} tanaman dengan pencarian &amp; filter</li>
+                <li><span>{% include "components/icon.html" with name="check" size=14 %}</span>Simpan hasil rekomendasi ke riwayat</li>
+                <li><span>{% include "components/icon.html" with name="check" size=14 %}</span>Panduan budidaya di detail tanaman jika tersedia</li>
+            </ul>
+        </div>
+        <div class="home-platform__devices" data-home-reveal>
+            <div class="home-laptop">
+                <img class="home-ui-preview"
+                     src="{% static 'images/home/preview-web.webp' %}"
+                     alt="Katalog NANEM versi web dengan pencarian dan filter tanaman"
+                     width="1280" height="825" loading="lazy" decoding="async">
             </div>
-            <div class="home-story__copy">
-                <p class="home-eyebrow">Tidak perlu langsung ahli</p>
-                <h2 id="home-story-title">Satu tanaman dulu.<br>Lalu belajar sambil tumbuh.</h2>
-                <p>Mulai dengan lokasi dan media tanammu. NANEM membantumu mencari pilihan, lalu menyiapkan panduan untuk langkah selanjutnya.</p>
-                <a class="home-link" href="{% url 'recommendations:index' %}">
-                    Coba cari rekomendasi
-                    {% include "components/icon.html" with name="chevron-right" size=17 %}
+            {% include "components/landing_phone.html" with detail=True %}
+            <p class="home-credit">
+                Foto tomat ceri di pratinjau:
+                <a href="https://commons.wikimedia.org/wiki/File:TomatecerejaDSC7969.jpg" target="_blank" rel="noopener">CostaPPPR</a>,
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+            </p>
+        </div>
+        <div class="home-actions home-platform__actions">
+            {% if apk_url %}
+                <a href="{{ apk_url }}" class="btn btn--primary home-button">
+                    Unduh APK {% include "components/icon.html" with name="download" size=18 %}
+                </a>
+            {% endif %}
+            <a href="{% url 'plants:index' %}" class="btn btn--outline home-button">Buka katalog web</a>
+        </div>
+    </section>
+
+    <section class="home-wrap home-cta-section" aria-labelledby="home-cta">
+        <div class="home-cta" data-home-reveal>
+            {% include "components/landing_contours.html" %}
+            <div class="home-cta__copy">
+                <h2 id="home-cta">Siap mulai dari tanaman pertama?</h2>
+                <p>Buat akun gratis untuk menyimpan rekomendasi, riwayat, dan koleksimu.</p>
+            </div>
+            <div class="home-actions home-cta__actions">
+                <a class="home-cta__login" href="{% url 'accounts:login' %}">Sudah punya akun? Masuk</a>
+                <a class="btn home-button home-button--white" href="{% url 'accounts:register' %}" data-home-chevron>
+                    Daftar Gratis {% include "components/icon.html" with name="chevron-right" size=18 %}
                 </a>
             </div>
         </div>
     </section>
-
-    <section class="home-section home-wrap" aria-labelledby="home-cta-title">
-        <div class="home-cta">
-            <div>
-                <h2 id="home-cta-title">Siap mulai dari tanaman pertama?</h2>
-                <p>Buat akun untuk menjelajah katalog, panduan, dan koleksi.</p>
-            </div>
-            <a class="btn home-button home-button--white" href="{% url 'accounts:register' %}">
-                Daftar Gratis
-                {% include "components/icon.html" with name="chevron-right" size=18 %}
-            </a>
-        </div>
-    </section>
 </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if not user.is_authenticated %}
+<script src="{% static 'js/pages/home.js' %}?v=2" defer></script>
 {% endif %}
 {% endblock %}

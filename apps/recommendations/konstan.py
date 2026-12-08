@@ -7,6 +7,12 @@ MEDIUM_CHOICES = [
     (MEDIUM_HYDROPONIC, "Hidroponik"),
 ]
 
+CLIMATE_CRITERIA = [
+    ("temperature", "temp_min", "temp_max", "Suhu", "°C"),
+    ("humidity", "humidity_min", "humidity_max", "Kelembapan", "%"),
+    ("rainfall", "rainfall_min", "rainfall_max", "Curah hujan", "mm/hari"),
+]
+
 # Luas lahan
 SPACE_ORDER = ["small", "medium", "large"]
 LAND_AREA_SMALL_MAX = 5.0   # m2

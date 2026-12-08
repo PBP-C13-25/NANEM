@@ -1,0 +1,61 @@
+{% load static %}
+<div class="home-phone" aria-hidden="true">
+    <div class="home-phone__brand">
+        <img src="{% static 'images/brand/logo.svg' %}" width="20" height="20" alt="">
+        Nanem
+    </div>
+    <div class="home-phone__screen">
+        {% if detail %}
+            {% include "components/landing_photo.html" with name="Bayam" image_url=bayam_photo lazy=True only %}
+            <p class="home-phone__muted">Sayur</p>
+            <strong class="home-phone__title">Bayam</strong>
+            <p class="home-phone__muted"><i>Amaranthus tricolor</i></p>
+            <p>Sayuran daun yang memiliki tipe berdaun hijau dan merah.</p>
+            <div class="home-phone__card">
+                <strong>Kebutuhan tanaman</strong>
+                <dl>
+                    <dt>Media</dt><dd>Tanah, Hidroponik</dd>
+                    <dt>Ruang</dt><dd>Kecil</dd>
+                    <dt>Cahaya</dt><dd>Matahari penuh</dd>
+                    <dt>Perawatan</dt><dd>Mudah</dd>
+                </dl>
+            </div>
+            <div class="home-phone__guide">
+                <strong>Panduan budidaya</strong>
+                <p>Pelajari cara menanam dan merawat.</p>
+            </div>
+        {% else %}
+            <strong class="home-phone__title">Katalog Tanaman</strong>
+            <p class="home-phone__muted">Kenali tanaman dan temukan panduan budidayanya.</p>
+            <div class="home-phone__search">{% include "components/icon.html" with name="search" size=11 %} Cari nama atau nama ilmiah</div>
+            <div class="home-phone__categories"><span>Semua</span><span>Sayur</span><span>Buah</span><span>Herbal</span></div>
+            <div class="home-phone__filters"><span>{{ plant_count }} tanaman</span><span>Filter &amp; urutan</span></div>
+            <div class="home-phone__card">
+                {% include "components/landing_photo.html" with name="Tomat" lazy=lazy only %}
+                <p class="home-phone__muted">Sayur</p>
+                <strong>Tomat</strong>
+                <p class="home-phone__muted"><i>Solanum lycopersicum</i></p>
+                <dl>
+                    <dt>Media</dt><dd>Tanah, Hidroponik</dd>
+                    <dt>Cahaya</dt><dd>Matahari penuh</dd>
+                </dl>
+                <span class="home-phone__button">Lihat tanaman</span>
+            </div>
+            {% if not lazy %}
+                <div class="home-phone__card">
+                    {% include "components/landing_photo.html" with name="Bayam" image_url=bayam_photo lazy=True only %}
+                    <p class="home-phone__muted">Sayur</p>
+                    <strong>Bayam</strong>
+                    <p class="home-phone__muted"><i>Amaranthus tricolor</i></p>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+    <div class="home-phone__nav">
+        <span>{% include "components/icon.html" with name="home" size=13 %}Beranda</span>
+        <span>{% include "components/icon.html" with name="sprout" size=13 %}Rekomendasi</span>
+        <strong>{% include "components/icon.html" with name="book-open" size=13 %}Katalog</strong>
+        <span>{% include "components/icon.html" with name="layout-grid" size=13 %}Koleksi</span>
+        <span>{% include "components/icon.html" with name="user" size=13 %}Profil</span>
+    </div>
+</div>
