@@ -297,8 +297,8 @@ Ikuti langkah berikut untuk menjalankan NANEM di komputer kamu:
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/<username-atau-org>/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/PBP-C13-25/NANEM.git
+cd NANEM
 ```
 
 ### 2. Buat & aktifkan virtual environment
@@ -340,11 +340,14 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-### 7. (Opsional) Isi data awal tanaman
+### 7. (Opsional) Isi data awal tanaman dan panduan
 
 ```bash
-python manage.py seed_plants
+python manage.py seed_plants --import-selected
+python manage.py seed_guides
 ```
+
+Jalankan setelah migrasi. Import ini memakai data kurasi dari repo dan tidak memerlukan API key Perenual.
 
 ### 8. Jalankan server
 
