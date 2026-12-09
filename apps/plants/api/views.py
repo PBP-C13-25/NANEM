@@ -1,8 +1,8 @@
 """API katalog untuk mobile, memakai session autentikasi bersama proyek."""
 
 from django.db.models import Q
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import generics
-from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import BasePermission, SAFE_METHODS
 
@@ -28,17 +28,25 @@ class PlantPermission(BasePermission):
 class PlantAPIMixin:
     permission_classes = [PlantPermission]
     serializer_class = PlantSerializer
-
-    def handle_exception(self, exc):
-        response = super().handle_exception(exc)
-        if isinstance(exc, ValidationError):
-            errors = response.data
-            if isinstance(errors, dict) and "non_field_errors" in errors:
-                errors.setdefault("__all__", []).extend(errors.pop("non_field_errors"))
-            response.data = {"errors": errors}
-        return response
+    # Format error ({"errors": ...} / {"detail": ...}) diatur handler global:
+    # apps.core.exceptions.api_exception_handler.
 
 
+@extend_schema_view(
+    get=extend_schema(
+        tags=["Katalog"],
+        summary="Daftar tanaman (6 per halaman)",
+        parameters=[
+            OpenApiParameter("q", str, description="Cari nama atau nama ilmiah."),
+            OpenApiParameter("category", str, enum=["sayur", "buah", "herbal", "hias"]),
+            OpenApiParameter("medium", str, enum=["soil", "hydroponic"]),
+            OpenApiParameter("sunlight", str, enum=["full_sun", "partial_shade", "shade"]),
+            OpenApiParameter("space", str, enum=["small", "medium", "large"]),
+            OpenApiParameter("sort", str, enum=["name", "name_desc", "category", "updated"]),
+        ],
+    ),
+    post=extend_schema(tags=["Katalog"], summary="Tambah tanaman (admin)"),
+)
 class PlantListAPIView(PlantAPIMixin, generics.ListCreateAPIView):
     pagination_class = PlantPagination
 
@@ -84,5 +92,11 @@ class PlantListAPIView(PlantAPIMixin, generics.ListCreateAPIView):
         return queryset.select_related("cultivation_guide").order_by(*sort_fields.get(sort, sort_fields["name"]))
 
 
+@extend_schema_view(
+    get=extend_schema(tags=["Katalog"], summary="Detail tanaman"),
+    put=extend_schema(tags=["Katalog"], summary="Ganti data tanaman (admin)"),
+    patch=extend_schema(tags=["Katalog"], summary="Ubah data tanaman (admin)"),
+    delete=extend_schema(tags=["Katalog"], summary="Hapus tanaman, panduannya ikut terhapus (admin)"),
+)
 class PlantDetailAPIView(PlantAPIMixin, generics.RetrieveUpdateDestroyAPIView):
     queryset = Plant.objects.all()

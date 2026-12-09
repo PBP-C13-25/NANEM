@@ -32,8 +32,16 @@ class PlantCollectionSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Ukuran foto maksimal 5MB.")
         return value
     
-    def get_is_liked(self, obj):
+    def get_is_liked(self, obj) -> bool:
         request = self.context.get('request')
         if request and request.user.is_authenticated:
             return any(u.pk == request.user.pk for u in obj.likes.all())
         return False
+
+
+# --- Hanya untuk dokumentasi API (Swagger). ---
+
+
+class LikeResponseSerializer(serializers.Serializer):
+    is_liked = serializers.BooleanField()
+    like_count = serializers.IntegerField()
