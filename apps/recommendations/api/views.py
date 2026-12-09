@@ -77,7 +77,6 @@ class RecommendationAPIView(APIView):
         summary="Buat rekomendasi tanaman (guest boleh)",
         request=RecommendationRequestSerializer,
         responses={200: RecommendationResponseSerializer, **error_responses(400, 429, 503)},
-        auth=[],
     )
     def post(self, request):
         # Validasi memakai form yang SAMA dengan web, supaya aturannya identik.
