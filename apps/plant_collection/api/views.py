@@ -1,23 +1,30 @@
 from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.parsers import MultiPartParser, FormParser
-from rest_framework.exceptions import ValidationError
+
+from apps.core.schema import error_responses
 
 from ..models import PlantCollection
-from .serializers import PlantCollectionSerializer
+from .serializers import LikeResponseSerializer, PlantCollectionSerializer
 
-class WrappedValidationExceptionMixin:
-    """Membungkus error validasi ke dalam key 'errors'."""
-    def handle_exception(self, exc):
-        response = super().handle_exception(exc)
-        if isinstance(exc, ValidationError) and response is not None:
-            response.data = {"errors": response.data}
-        return response
+TAGS = ["Koleksi"]
 
-class CollectionListCreateAPIView(WrappedValidationExceptionMixin, generics.ListCreateAPIView):
+# Format error ({"errors": ...} / {"detail": ...}) diatur handler global:
+# apps.core.exceptions.api_exception_handler.
+
+@extend_schema_view(
+    get=extend_schema(
+        tags=TAGS,
+        summary="Daftar koleksi",
+        parameters=[OpenApiParameter("owner", int, description="Id user pemilik (opsional).")],
+    ),
+    post=extend_schema(tags=TAGS, summary="Buat koleksi (multipart, foto maks 5 MB)"),
+)
+class CollectionListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = PlantCollectionSerializer
     permission_classes = [IsAuthenticated]
     parser_classes = [MultiPartParser, FormParser]
@@ -38,7 +45,13 @@ class CollectionListCreateAPIView(WrappedValidationExceptionMixin, generics.List
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
 
-class CollectionDetailAPIView(WrappedValidationExceptionMixin, generics.RetrieveUpdateDestroyAPIView):
+@extend_schema_view(
+    get=extend_schema(tags=TAGS, summary="Detail koleksi"),
+    put=extend_schema(tags=TAGS, summary="Ganti koleksi (pemilik)"),
+    patch=extend_schema(tags=TAGS, summary="Ubah koleksi (pemilik)"),
+    delete=extend_schema(tags=TAGS, summary="Hapus koleksi (pemilik)"),
+)
+class CollectionDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = PlantCollectionSerializer
     permission_classes = [IsAuthenticated]
     parser_classes = [MultiPartParser, FormParser]
@@ -53,9 +66,15 @@ class CollectionDetailAPIView(WrappedValidationExceptionMixin, generics.Retrieve
             queryset = queryset.filter(owner=self.request.user)
         return queryset
 
-class ToggleLikeAPIView(WrappedValidationExceptionMixin, APIView):
+class ToggleLikeAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=TAGS,
+        summary="Suka / batal suka koleksi",
+        request=None,
+        responses={200: LikeResponseSerializer, **error_responses(401, 404)},
+    )
     def post(self, request, pk):
         post = get_object_or_404(PlantCollection, pk=pk)
         if post.likes.filter(pk=request.user.pk).exists():

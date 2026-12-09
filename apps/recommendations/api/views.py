@@ -14,13 +14,14 @@ klien mengirim balik result_token; server memeriksa tanda tangannya, jadi isi
 hasil (tanaman, cuaca) tetap tidak bisa dipalsukan klien.
 """
 from django.core import signing
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import generics, status
-from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core import ratelimit
+from apps.core.schema import error_responses
 
 from ..forms import RecommendationForm
 from ..konstan import summarize_environment
@@ -30,9 +31,17 @@ from ..services.open_meteo import OpenMeteoError, fetch_environment
 from ..views import SESSION_KEY, _can_save
 from .serializers import (
     HistoryDetailSerializer,
+    HistoryListResponseSerializer,
     HistoryListSerializer,
     HistoryUpdateSerializer,
+    RecommendationRequestSerializer,
+    RecommendationResponseSerializer,
+    SaveHistoryRequestSerializer,
+    SaveHistoryResponseSerializer,
 )
+
+TAGS_RECOMMENDATION = ["Rekomendasi"]
+TAGS_HISTORY = ["Riwayat"]
 
 # Sama dengan RecommendationFormView: maksimal 10 submit per 60 detik.
 RATE_ACTION = "recommend_submit"
@@ -63,6 +72,13 @@ class RecommendationAPIView(APIView):
 
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAGS_RECOMMENDATION,
+        summary="Buat rekomendasi tanaman (guest boleh)",
+        request=RecommendationRequestSerializer,
+        responses={200: RecommendationResponseSerializer, **error_responses(400, 429, 503)},
+        auth=[],
+    )
     def post(self, request):
         # Validasi memakai form yang SAMA dengan web, supaya aturannya identik.
         form = RecommendationForm(data=request.data)
@@ -130,6 +146,13 @@ class HistoryListAPIView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=TAGS_HISTORY,
+        summary="Daftar riwayat milik user",
+        operation_id="history_list",
+        parameters=[OpenApiParameter("q", str, description="Cari nama lahan.")],
+        responses={200: HistoryListResponseSerializer, **error_responses(401)},
+    )
     def get(self, request):
         histories = RecommendationHistory.objects.filter(user=request.user).order_by(
             "-created_at"
@@ -141,6 +164,16 @@ class HistoryListAPIView(APIView):
         serializer = HistoryListSerializer(histories, many=True)
         return Response({"histories": serializer.data})
 
+    @extend_schema(
+        tags=TAGS_HISTORY,
+        summary="Simpan hasil rekomendasi ke riwayat",
+        request=SaveHistoryRequestSerializer,
+        responses={
+            200: SaveHistoryResponseSerializer,
+            201: SaveHistoryResponseSerializer,
+            **error_responses(400, 401),
+        },
+    )
     def post(self, request):
         if "result_token" in request.data:
             return self._save_from_token(request)
@@ -223,6 +256,17 @@ class HistoryListAPIView(APIView):
 
 
 #* DETAIL, UBAH NAMA LAHAN, HAPUS (pemilik)
+@extend_schema_view(
+    get=extend_schema(
+        tags=TAGS_HISTORY, summary="Detail riwayat", responses={200: HistoryDetailSerializer, **error_responses(401, 404)}
+    ),
+    patch=extend_schema(
+        tags=TAGS_HISTORY,
+        summary="Ubah nama lahan",
+        responses={200: HistoryUpdateSerializer, **error_responses(400, 401, 404)},
+    ),
+    delete=extend_schema(tags=TAGS_HISTORY, summary="Hapus riwayat", responses={204: None, **error_responses(401, 404)}),
+)
 class HistoryDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     """GET    /api/history/<id>/  -> detail lengkap
     PATCH  /api/history/<id>/  -> {"land_name": "..."} (field lain diabaikan)
@@ -236,13 +280,6 @@ class HistoryDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
 
     def get_queryset(self):
         return RecommendationHistory.objects.filter(user=self.request.user)
-
-    def handle_exception(self, exc):
-        # Error PATCH dibungkus {"errors": {...}} seperti endpoint API lainnya.
-        response = super().handle_exception(exc)
-        if isinstance(exc, ValidationError):
-            response.data = {"errors": response.data}
-        return response
 
     def get_serializer_class(self):
         if self.request.method == "PATCH":

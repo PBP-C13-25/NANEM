@@ -24,7 +24,7 @@ class PlantSerializer(serializers.ModelSerializer):
         )
         read_only_fields = ("id", "perenual_id", "created_at", "updated_at")
 
-    def get_has_guide(self, obj):
+    def get_has_guide(self, obj) -> bool:
         return hasattr(obj, "cultivation_guide")
     
     def validate(self, attrs):
