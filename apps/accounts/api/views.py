@@ -14,6 +14,7 @@ Selain session, API juga mengembalikan TOKEN untuk aplikasi Flutter
 """
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -21,9 +22,20 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core import throttle
+from apps.core.schema import DetailSerializer, error_responses
 
 from ..form import RegisterForm
-from .serializers import UserSerializer
+from .serializers import (
+    AuthResponseSerializer,
+    ChangePasswordRequestSerializer,
+    ChangePasswordResponseSerializer,
+    LoginRequestSerializer,
+    MeResponseSerializer,
+    RegisterRequestSerializer,
+    UserSerializer,
+)
+
+TAGS = ["Auth"]
 
 GENERIC_LOGIN_ERROR = "Username atau password salah."
 
@@ -60,6 +72,13 @@ class RegisterAPIView(APIView):
 
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAGS,
+        summary="Daftar akun baru",
+        request=RegisterRequestSerializer,
+        responses={201: AuthResponseSerializer, **error_responses(400)},
+        auth=[],
+    )
     def post(self, request):
         if request.user.is_authenticated:
             return Response(
@@ -87,6 +106,13 @@ class LoginAPIView(APIView):
 
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAGS,
+        summary="Login, dapat token",
+        request=LoginRequestSerializer,
+        responses={200: AuthResponseSerializer, **error_responses(400, 429)},
+        auth=[],
+    )
     def post(self, request):
         username = request.data.get("username", "")
 
@@ -123,6 +149,12 @@ class LogoutAPIView(APIView):
 
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAGS,
+        summary="Logout, token yang dipakai dihapus",
+        request=None,
+        responses={200: DetailSerializer, **error_responses(401)},
+    )
     def post(self, request):
         if isinstance(request.auth, Token):
             request.auth.delete()
@@ -139,6 +171,11 @@ class MeAPIView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=TAGS,
+        summary="User yang sedang login",
+        responses={200: MeResponseSerializer, **error_responses(401)},
+    )
     def get(self, request):
         return Response({"user": UserSerializer(request.user).data})
 
@@ -156,6 +193,12 @@ class ChangePasswordAPIView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=TAGS,
+        summary="Ganti password, dapat token baru",
+        request=ChangePasswordRequestSerializer,
+        responses={200: ChangePasswordResponseSerializer, **error_responses(400, 401)},
+    )
     def post(self, request):
         form = PasswordChangeForm(request.user, data=request.data)
         if not form.is_valid():

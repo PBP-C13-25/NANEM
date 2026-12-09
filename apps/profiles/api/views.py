@@ -1,19 +1,26 @@
 from django.contrib.auth import logout
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
 from rest_framework.decorators import api_view, parser_classes, permission_classes
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from apps.core.schema import DetailSerializer, error_responses
+
 from ..forms import ProfileEditForm, UserEditForm
 from ..models import UserProfile
 from .serializers import (
+    ProfileEditInputSerializer,
     PublicUserProfileSerializer,
     UserProfileSerializer,
+    UserSearchResponseSerializer,
     UserSearchSerializer,
 )
+
+TAGS = ["Profil"]
 
 
 def _form_errors(*forms):
@@ -28,6 +35,11 @@ def _form_errors(*forms):
     return merged
 
 
+@extend_schema(
+    tags=TAGS,
+    summary="Profil sendiri (dengan email)",
+    responses={200: UserProfileSerializer, **error_responses(401)},
+)
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def api_get_profile(request):
@@ -37,6 +49,15 @@ def api_get_profile(request):
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
+@extend_schema(
+    tags=TAGS,
+    summary="Edit profil (multipart kalau mengirim foto)",
+    request={
+        "multipart/form-data": ProfileEditInputSerializer,
+        "application/json": ProfileEditInputSerializer,
+    },
+    responses={200: UserProfileSerializer, **error_responses(400, 401)},
+)
 @api_view(["PATCH"])
 @permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser, FormParser, JSONParser])
@@ -96,6 +117,11 @@ def api_edit_profile(request):
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
+@extend_schema(
+    tags=TAGS,
+    summary="Hapus akun sendiri",
+    responses={200: DetailSerializer, **error_responses(401)},
+)
 @api_view(["DELETE"])
 @permission_classes([IsAuthenticated])
 def api_delete_account(request):
@@ -106,6 +132,12 @@ def api_delete_account(request):
     return Response({"detail": "Akun berhasil dihapus."}, status=status.HTTP_200_OK)
 
 
+@extend_schema(
+    tags=TAGS,
+    summary="Cari user berdasarkan username",
+    parameters=[OpenApiParameter("q", str, description="Bagian dari username.")],
+    responses={200: UserSearchResponseSerializer, **error_responses(401)},
+)
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def api_search_users(request):
@@ -123,6 +155,11 @@ def api_search_users(request):
     return Response({"query": query, "users": serializer.data}, status=status.HTTP_200_OK)
 
 
+@extend_schema(
+    tags=TAGS,
+    summary="Profil publik (tanpa email)",
+    responses={200: PublicUserProfileSerializer, **error_responses(401, 404)},
+)
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def api_get_public_profile(request, username):

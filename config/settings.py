@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "apps.cultivation",
     "apps.profiles",
     "apps.plant_collection",
+    "drf_spectacular",
 ]
 
 MIDDLEWARE = [
@@ -196,6 +197,21 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"]
     + (["rest_framework.renderers.BrowsableAPIRenderer"] if DEBUG else []),
+    "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "NANEM API",
+    "DESCRIPTION": "API NANEM untuk aplikasi Flutter. Login lewat POST /api/auth/login/, "
+                   "lalu klik Authorize dan isi: Token <token>.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SCHEMA_PATH_PREFIX": r"/api/",
+    "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "PlantingMediumEnum": "apps.recommendations.konstan.MEDIUM_CHOICES",
+    },
 }
 
 # CORS untuk Flutter web (Chrome), hanya untuk /api/.
