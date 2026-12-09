@@ -400,6 +400,6 @@ Selama pengembangan NANEM, tim menggunakan asisten AI (seperti Claude) sebagai t
 | 🚀 **Deployment PWS** | https://jihan-nabiilah-nanem.pws.cs.ui.ac.id/                                                   |
 | 🎨 **Figma (Low-Fi)** | [Buka Figma](https://www.figma.com/design/cHfPMtY5z1b3hZdhOH6qLj/Untitled?t=8elytltRLo4KhqEf-1) |
 | 📱 **APK Android** | [GitHub Releases NANEM Mobile](https://github.com/PBP-C13-25/NANEM-mobile/releases) |
-| 🎬 **Video Promosi** | [Tonton video NANEM di YouTube](https://youtu.be/ioVpDckHEqg) |
+| 🎬 **Video Promosi** | [Tonton video NANEM di YouTube](https://youtu.be/W60vR6FZoH8) |
 
 Setelah APK terbit, isi `APK_URL` di environment PWS dengan URL unduhan `app-release.apk` dari rilis tersebut agar tombol **Unduh APK** tampil di halaman depan.
