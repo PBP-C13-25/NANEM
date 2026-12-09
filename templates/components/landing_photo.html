@@ -1,0 +1,11 @@
+{% load static %}
+<div class="home-photo">
+    <span class="home-photo__fallback" aria-hidden="true">
+        {% include "components/icon.html" with name="sprout" size=24 only %}
+    </span>
+    {% if name == "Tomat" %}
+        <img src="{% static 'images/home/tomato.jpg' %}" alt="Tanaman tomat" {% if lazy %}loading="lazy"{% endif %} decoding="async">
+    {% elif image_url %}
+        <img src="{{ image_url }}" alt="Tanaman {{ name|lower }}" loading="lazy" decoding="async" onerror="this.hidden = true">
+    {% endif %}
+</div>

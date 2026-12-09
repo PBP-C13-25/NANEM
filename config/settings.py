@@ -24,6 +24,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 PRODUCTION = os.getenv("PRODUCTION", "False").lower() == "true"
+APK_URL = os.getenv("APK_URL", "").strip()
 
 ALLOWED_HOSTS = [
     "localhost",
